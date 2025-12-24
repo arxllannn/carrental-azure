@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Car Rental App Design System - Premium Automotive Theme */
+
+@layer base {
+  :root {
+    /* Core Background & Text */
+    --background: 220 15% 6%;
+    --foreground: 210 40% 98%;
+
+    /* Card System */
+    --card: 220 13% 9%;
+    --card-foreground: 210 40% 98%;
+
+    /* Interactive Elements */
+    --popover: 220 13% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Deep Automotive Blue */
+    --primary: 214 88% 55%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 214 88% 65%;
+
+    /* Secondary - Premium Silver */
+    --secondary: 215 10% 15%;
+    --secondary-foreground: 210 40% 95%;
+
+    /* Muted Elements */
+    --muted: 215 10% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - Electric Orange */
+    --accent: 22 100% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Status Colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --success: 142 76% 45%;
+    --success-foreground: 210 40% 98%;
+    
+    --warning: 38 100% 55%;
+    --warning-foreground: 210 40% 98%;
+
+    /* Interface Elements */
+    --border: 215 10% 18%;
+    --input: 215 10% 15%;
+    --ring: 214 88% 55%;
+
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214 88% 55%), hsl(214 88% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 15% 6%) 0%, hsl(215 10% 12%) 50%, hsl(214 88% 15%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 13% 9%) 0%, hsl(215 10% 11%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(22 100% 58%), hsl(22 100% 68%));
+
+    /* Glass Effects */
+    --glass-bg: hsla(220, 13%, 9%, 0.8);
+    --glass-border: hsla(215, 10%, 25%, 0.3);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsla(214, 88%, 55%, 0.3);
+    --shadow-premium: 0 25px 50px -12px hsla(220, 15%, 0%, 0.5);
+    --shadow-card: 0 10px 30px -10px hsla(220, 15%, 0%, 0.3);
+
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Use same design for consistency - this is a dark-themed app */
+    --background: 220 15% 6%;
+    --foreground: 210 40% 98%;
+    --card: 220 13% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 13% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 214 88% 55%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 10% 15%;
+    --secondary-foreground: 210 40% 95%;
+    --muted: 215 10% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 22 100% 58%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 10% 18%;
+    --input: 215 10% 15%;
+    --ring: 214 88% 55%;
+    --sidebar-background: 220 13% 9%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 214 88% 55%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 215 10% 15%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 215 10% 18%;
+    --sidebar-ring: 214 88% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glass morphism utilities */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .glass-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Premium button gradients */
+  .btn-primary {
+    background: var(--gradient-primary);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .btn-accent {
+    background: var(--gradient-accent);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px hsla(22, 100%, 58%, 0.4);
+  }
+
+  /* Hero text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(214 88% 65%), hsl(22 100% 68%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  0% { box-shadow: var(--shadow-glow); }
+  100% { box-shadow: 0 0 60px hsla(214, 88%, 55%, 0.5); }
+}
+
+@keyframes slide-up {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fade-in {
+  0% { 
+    opacity: 0; 
+  }
+  100% { 
+    opacity: 1; 
+  }
+}
